@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opeyemi Matthews - EP & Brand Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Neue+Haas+Grotesk+Display+Pro:wght@400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; hyphens: none !important; -webkit-hyphens: none !important; -moz-hyphens: none !important; -ms-hyphens: none !important; word-break: normal; overflow-wrap: break-word; }
+
+:root {
+  --black: #080808;
+  --off-black: #0f0f0f;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: #8a6e30;
+  --white: #f5f0e8;
+  --muted: #6b6560;
+  --rule: rgba(201,168,76,0.18);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Kill hyphens on all text elements explicitly */
+p, h1, h2, h3, h4, li, span, div {
+  hyphens: none;
+  -webkit-hyphens: none;
+  -ms-hyphens: none;
+}
+
+.cursor, .cursor-ring { display: none !important; }
+
+/* ─── Navigation ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 28px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.98) 0%, transparent 100%);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.5s forwards;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  opacity: 0;
+  animation: fadeIn 1s ease 0.7s forwards;
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ─── Hero ─── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Portrait wrapper, holds image + gold tint layer */
+.hero-portrait-wrap { display: none !important; }
+.hero-portrait-wrap-hidden {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 55%, transparent 100%);
+  animation: fadeIn 2s ease 1.2s both;
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 18%;
+  opacity: 0.55;
+  filter: grayscale(100%) contrast(120%) brightness(0.85);
+  mix-blend-mode: lighten;
+}
+
+/* Gold tint overlay on top of portrait */
+.hero-portrait-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(201,168,76,0.18) 0%,
+    rgba(139,100,20,0.28) 50%,
+    rgba(80,50,0,0.35) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.hero-grid-overlay { display: none; }
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-vignette { display: none; }
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: slideUp 1s ease 0.3s forwards;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 9vw, 130px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  opacity: 0;
+  animation: slideUp 1s ease 0.5s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-subtitle {
+  margin-top: 36px;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  opacity: 0;
+  animation: slideUp 1s ease 0.75s forwards;
+}
+
+.hero-meta {
+  margin-top: 52px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  opacity: 0;
+  animation: slideUp 1s ease 0.95s forwards;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--rule);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 80px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.5s forwards;
+}
+.hero-scroll span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── Section Shared ─── */
+section {
+  padding: 120px 60px;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 64px;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+/* ─── Gold Rule ─── */
+.gold-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* ─── ONE Campaign Feature ─── */
+#one-campaign {
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+#one-campaign::before {
+  content: 'ONE';
+  position: absolute;
+  top: -40px;
+  right: -20px;
+  font-family: var(--font-display);
+  font-size: 280px;
+  font-weight: 600;
+  color: rgba(201,168,76,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.one-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.one-left {}
+
+.one-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--gold);
+  padding: 8px 16px;
+  margin-bottom: 32px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.one-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(245,240,232,0.7);
+  margin-bottom: 32px;
+}
+
+.one-celebrities {
+  margin-bottom: 36px;
+}
+
+.one-celebrities-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.celeb-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.celeb-tag {
+  font-size: 12px;
+  padding: 4px 12px;
+  border: 1px solid rgba(201,168,76,0.2);
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.press-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.press-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  transition: color 0.3s ease;
+}
+.press-link:hover { color: var(--gold); }
+.press-link::before {
+  content: '↗';
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.one-right {}
+
+.one-video-wrapper {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: var(--off-black);
+  overflow: hidden;
+}
+
+.one-video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-caption {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* YouTube thumbnail player */
+.yt-thumb { transition: filter 0.3s ease; }
+.yt-thumb:hover img { transform: scale(1.03); filter: brightness(0.85); }
+.yt-thumb:hover .yt-play-btn { transform: scale(1.1); }
+.yt-play-btn { transition: transform 0.3s ease; filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5)); }
+
+/* Modal video thumbnail */
+#modal-play-btn { transition: transform 0.3s ease; filter: drop-shadow(0 4px 24px rgba(0,0,0,0.6)); }
+#modal-play-btn:hover { transform: scale(1.08); }
+#modal-yt-label { cursor: pointer; transition: color 0.3s ease; }
+#modal-yt-label:hover { color: rgba(245,240,232,0.8) !important; }
+
+/* ─── Work Grid ─── */
+#work {
+  background: var(--black);
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+}
+
+/* Card layout variants */
+.work-card {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+}
+
+.work-card.large { grid-column: span 7; }
+.work-card.medium { grid-column: span 5; }
+.work-card.wide { grid-column: span 6; }
+.work-card.narrow { grid-column: span 6; }
+.work-card.full { grid-column: span 12; }
+
+.work-card-inner {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-card.large .work-card-inner { aspect-ratio: 4/3; }
+
+.work-card-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--off-black);
+  overflow: hidden;
+}
+
+.work-card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.5s ease;
+  filter: brightness(0.6) saturate(0.7);
+}
+
+.work-card:hover .work-card-thumb img {
+  transform: scale(1.06);
+  filter: brightness(0.75) saturate(0.85);
+}
+
+.work-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.2) 50%, transparent 100%);
+  transition: opacity 0.6s ease;
+}
+
+.work-card:hover .work-card-overlay {
+  opacity: 0.85;
+}
+
+.work-card-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  background: rgba(201,168,76,0.06);
+  backdrop-filter: blur(6px);
+}
+
+.work-card:hover .work-card-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-card-play svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--gold);
+  margin-left: 3px;
+}
+
+.work-card-info {
+  padding: 24px;
+}
+
+.work-card-brand {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 6px;
+}
+
+.work-card-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.work-card-role {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.work-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid rgba(201,168,76,0.12);
+  color: var(--muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  backdrop-filter: blur(6px);
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  width: min(900px, 92vw);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.modal-backdrop.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-video {
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+.modal-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.modal-body {
+  padding: 28px 32px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.modal-info {}
+
+.modal-brand {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.modal-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 500px;
+}
+
+.modal-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, color 0.3s;
+  font-family: var(--font-mono);
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ─── Capabilities ─── */
+#capabilities {
+  background: var(--off-black);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.cap-item {
+  padding: 48px 40px;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.cap-item:last-child { border-right: none; }
+.cap-item:hover { background: rgba(201,168,76,0.03); }
+
+.cap-num {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(201,168,76,0.15);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.cap-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.cap-body {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ─── About ─── */
+#about {
+  background: var(--black);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.about-sidebar {}
+
+.about-sidebar-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 24px;
+}
+
+.about-detail {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-detail-key {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.about-detail-val {
+  font-size: 14px;
+  color: var(--white);
+}
+
+.about-main {}
+
+.about-statement {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--white);
+  margin-bottom: 36px;
+}
+
+.about-statement em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.about-body {
+  font-size: 15px;
+  line-height: 1.85;
+  color: rgba(245,240,232,0.65);
+}
+
+.about-body p + p { margin-top: 20px; }
+
+/* ─── Contact / Footer ─── */
+#contact {
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  padding: 100px 60px;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 36px;
+}
+
+.contact-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.contact-body {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0 auto 52px;
+  line-height: 1.75;
+}
+
+.contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 40px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease;
+  margin-bottom: 80px;
+}
+
+.contact-cta:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.footer-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 40px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  50% { opacity: 0.4; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── Responsive ─── */
+@media (max-width: 960px) {
+  nav { padding: 20px 24px; background: rgba(8,8,8,0.98); }
+  .nav-links { display: none; }
+  section { padding: 80px 28px; }
+  /* Push hero content well below the fixed nav on mobile */
+  #hero { padding: 110px 28px 64px; justify-content: flex-start; }
+  /* Hide scroll indicator on mobile — it overlaps content */
+  .hero-scroll { display: none; }
+
+  .one-inner { grid-template-columns: 1fr; gap: 48px; }
+  .cap-grid { grid-template-columns: 1fr; }
+  .cap-item { border-right: none; border-bottom: 1px solid var(--rule); }
+  .cap-item:last-child { border-bottom: none; }
+  .about-inner { grid-template-columns: 1fr; gap: 48px; }
+
+  .work-card.large,
+  .work-card.medium,
+  .work-card.wide,
+  .work-card.narrow { grid-column: span 12; }
+
+  .work-grid { gap: 1px; }
+
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  #contact { padding: 80px 28px; }
+
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="#hero" class="nav-logo">OM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#one-campaign">Featured</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-portrait-wrap">
+    <img class="hero-portrait" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxITEhUSExIWFhUWGBcXGRgYGBcYFxcYGRoXFxgYFxcaHSggGBomGxoXITEhJSkrLi4uFx8zODMtNygtLysBCgoKBQUFDgUFDisZExkrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrK//AABEIARMAtwMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAFAAIDBAYBB//EAD0QAAEDAgQDBgUDAwQBBAMAAAEAAhEDIQQSMUEFUWEGInGBkfATMqGxwULR4SNS8QcUYnIkgpKishUWM//EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDbAJwCcGrsIOQuwugJwCBsJwCcAo8RXaxpc4wAJQPVevimttq7YCJPICTeboTiuJVnxkZDJF4LjzkhpBGwi93ctVh8GRLngkkfKSG7AQfGdBbWQZuFn/eVHSAwiDH6SXTPygFxJHItB5dYg2qQHOmCXQ02LcsySCAdtL/QqAYm5kBgLQ75Wg93N3D4d+QJ3MBdq8Qk5cjyJNwzMHgZhFmmLaju2b3csmQdTwhnMXAtBEZcrdwRcxl1BP1J0N7IATldeDq5pDQCCbNu5xBb69bjcXWfLWBzjNr7uaHZmkzLYgbEXAy7CKnjS3vB9M3Aa0ggkGTM3Dj0iZc7SAABsmox0mSOsG39xgzfwGx5p1PiGzheQNRvoRzG3ihtLFOdo9kOfys11ye9IgtPjpaURwwzCX5XSCOhjkQZaOvggu06rXaEFPIQDH8Oy96mC0xGpgEAkfL824g8/Bd4fxgtIp1raAaz5jy5oDsJQutcCJFwV2EDIXCE8pII4XIUkLkIIyFxSwkgiSSXUCTgFwJyCDG4ltNhedgTA1MbBZJld2LrXH9MTaTluIHebq4HyudQpuM8S+JUa1pOUHQTczBJP9o1jSwTnNq5QBYzcWFxIknmGgD08gIvotaCBJAAyjNIILs2V2smLaRcXiVWxLmvfL3Elze6YjKQGtzcp02JG0iQnNboCSepJvtM7lT0y0eX5QU3UqoeS0FkmQ4O703BI694H8GIMjKb5guhk/KS60CzotEjrEDpAufGG3oCu52u006H378UEQpU5JHQibDQAuNjeATJVTC8Jaxxc2cxMlxgkGLR3bHWeeczqiNNrRceGnvf3qpQ8D379+CBlPhzJBI521sdvz7hW2kCwj7qo7EhMOJCAg0yIJ15E+9kM4pwz4upAM2NibRABIgGRof5UgxM+/ypTVlAM4Nxb4bhSqOsSWgmxDgYiwsLG3otQFie0+GALazYmWgjTNBEC24t9eUI32X4sKrAwnvtGnTkRsRyQHCFwhPCRCCNKE4hcQNhJOXEEELqSSBIbx/FllIhvzOsLxrvKJrIds8RleJcQ3LBgjptuToOqDNMqGtiaeUOaBmLmhwmQcoeTbPDpIdJsbLSVMVAytM5QGyb+f3P+Vi+CVHGuXj+yYm5m2//AB316BGKuOcGkAem/v8AKC3S4iZ19fzeevuU93Fec25oE/EEWtz5/wA87+KqurGfYQaunxEG1vv5eKsP4huB19/X6rJYRznHf6ovQoujl1gfT3sgN0sdOtvf7b9VNUxB9+/d0Ipzp9Yj8+7WV/DMMe/2QSGsTf8AP7KL4x9/lWRQ039I+iacLf8AwgbSrK7RrKtTwasU6OxQTY7DMrUX03Czh9ehGizWCr1KFVr4a4XHdzZgGahw8DfeLrTU5CzvHsKGh1QPLSQIy2JM3vuffgG+wtcPaHt0cJCmWd7IYtxa6k/VpkXNwSYPnrG0rRoGpQupIGJJ0JIKy5CeUwoOheb9qeJNL6rSC+DZoIIzCR3obOwMZhpovRXOgE9CvJ+K4sEPEt1cBfNBNy7NADT3oga6oHcIotaXAHRuW5kkzB12Gni1TPoGSBcC51+hBk/z4IZwikQRBPlpB2g76I41jnd2Lb3vfl9dufkFRmDD9unS3TmeXVWWcKZz6bfaPcq7TwEcyd78+n4klSV80fKAOo8NOf0+6CPCYNrdAPEwduvuyvNyxtPMSfvp76zROIPKevs+GymoYibGOZ00vceyguNDT/J0/lTNIAix8vzuULdiwLaax73/AJTRxG0fn3yQGaVbb/HuFN8Qe/8AKAMx155a+/f5RLDYjNr798kF34implQOZIn37/dQuxDZgO96oCeVR1KAIIjUKHDYnY6e9FZeCNLoAfZ6uaeLDHRmdmYQBF7vBPOy3IWDxzwzG0agPzEWtbbz/hbwFB1chdKSDi6kkgrFMcnlNcgrYyfhvjXKfsvGeItDnNpNgF0OMGYJvfyIt0XsuNZNN45tcPovGWVA6sOc5SB5fYD6oDmDphgDeQ92RnhlQvs2BeBp9Z93Q5tIzO329/lWauMbRoF4/WS3bQa/dATxPEGUmwIcSJuZ2J32PXUac0AqdpmkXi/199Fk8ZxepUcQLkz68/W/7pU+DVHmM1zytE9BePugPv44wgy8DVR0OJtn5vr75rPVeylYCSbaiffJU6+Er0BJgt6FBq3Y/MYt7sVKH2t79+9VjsBiS7e63XZuiXfMBtfW3v7IIG1co18Z/KZie0hpQQJI5/lXuL4NrAT0096XWK4qYJm+vgBzJOgQHx2wrvhotfkY5b9D90S4O3EOcJI1JEg33iTtEjTnfnh6RqNax5a4tqOytOb4bCRcwR3jY+C1XA316tNrqeDa8SAfh1q1N46uzW5iSIMa2KDbCk5sEg6E873tI10Jn+FfweMD2xrGnh+2nqshhe1jabnUqhcCyz2VAPiU98xdT7lSmJEkQQL3vB/AAZhl3135Wnz+qCtx21fD/wDcc/7mn8rfMWO4vhZfh3QDFUC8b3/C1lLiFANJcSYMWsLdUFhJQ4XEsqND2OzNOhUyBJJJIKyY5dTSUDH6LxjizPg4t7AI/qz5HaV7XSpNdP8AVptI2c6/ovNP9TsBDm4ht82WmSNGuaSb+I36ILDmZmtjdAu2tUgU6QMQP3JP1Wj4QM9CmY1A+5WU7WMPxYmYkfm/qgB0mNpgOJ3tFyYnQaDx2T6vaBwhtMW5yQDGveAzuMgiWlqoVsG6o6XWaBAA5D7Sb+iu/wC2BDcwLsohsnQeUGOkoNDwfhz8We87DZhSNSHUXOgS0S9xq5mySYJ1idLjMcSa0H5GxpmoOLmGDE5dvInzRjABw7rWtAsT3RqNy4/q81cxGEJ1JcTuSSgzXC8FDi4TE28F6L2YpXE+/TwQLBYADyWy7O0AI129/b6oJuOcLzAlot725+/DD4vgUkB8xJNoEnYk62gep5r1t2GlsR7GyEY/Bg7XG6Dzk8HOXIQXtmcpc9zZ/wCpdrB2RHhOAph96QGo7uZtoiNfH19NOOHg8vD37/HWYKND6oH4bh1DKGCm0NGgAAA8I0UmFwDadm/LsOQGkKSkwhW6QBQMxLCWTqWQ4eI9lDcVVe+m9+togWsd0aFrIRgcWwOfR/tcWOB+njYhBY/06rE4No/tc4ejitUsn2CoGmyvT2ZWeB4WI+hWrlB1JclJBVTHFdTXIPGOJY+r8etVD3WqOgSYgExZEMX2nrPof7eoGuDodJaM1tDm6KlxzCxjKtEWBqF3ke8ucZr0QwDMA4GB+yDbdlaM4ameh+5Co8a4GHPJvqTfqrvZKsRhKfg7/wCzlerYsDXXdBhsRwV7TpZdp4IDUf4WsrY1htb3yUD6bSgD0cKfJS4mkGhFGsj35oHxupJDQdSBPT9v5QTYCk59xzWr4TT+Hc68vf3QZnGqGFpwBcRLj+eQQv8A/Y85kERtCD05mNBGybUph24CxmB4zsbRvoJQjtD27ZQ7rT8Sp/a0xAI/U6LHpEoNlxOkaTfiWLZGaNBJF/fNPoVWuEoL2P7T/wC8pEPZlzNIcCZEGxuuUC6kYvAP+Nvd0B51MLrDCq0cXIXH1vf8IJauIgrKdoKbqeJbVbYVg2f+zQAfpCNVKl0K4mypXxtGk1pyshxMd0SL38gg2XZ5sNef7nA+eUBF1S4ZThpER3j9LK4g6uLsJIKi45dTSgwPbXhuXEsxA/WxzT/2At9PsvPuL4cl4bEknzXs3anC/Ew7zuzvjy1/+Mry/idZtGux5+UgEO1EhBs+BMyYamyflzM8w6D+6B8cxrmuidNFY7N481GO6PLgeYIH5+yFdoPmJG6CJmPMi/7W+yKUOJG0H3ssk552VrD1Sg11PHyEP4+Dlzja/l0UOBfJutD/ALdrmwRKDBYsDE0g34mUgzfQkDdB6XC69N3zho6HX/0/utxW4CwEkNH09lMHDmBwkzrf3vp/KAXw+vUAlx8hJnQTyFvspeD9nqJe51Sm8kyQHGwm4Jm/MyVpsNhA0E5BBBP0BM2E2KI0KgaSJIPQguG9yZ6Cb+CBvAOBvpkyQ1swQAZ5RP4haHF4NrhCq4fEiARcQJuAbwB4jrP5Vt2LA10v9Lz18pQCAwtMbJOefD3z97K9Vyv0Kp1mfT378UFUVLojQq1c4y/KNUJoTm9+/YR3g/D6xe5zhDC6QZHeaQItsUGiw47o63UgShJA6UkyUkFaE1ycmlAwtBBB0KweMbSw9KrhcRRa+m2oXtcSA7I4WjnEEeS3qFcf4U2uwWGdt2zoRu09Cg867N4ulmeKVMsY7SSbx/CfxZuo5lMrcJxr8Q1lOgQ7PMkQwNm5LtIhXuLUS1xa4XEi2lrWQZGqy/vyXKTrwruIpzKoVGwUBnhj+97+q0FTHhomVjaVcgW97pP4iSL7GfX+ZQajFcTEQQIPP6eFx9vLvDqVR7gRamIuYDRGunX3ss9wssA+LWNhIDQbmJ+nVT4jjz3QLNYLQ0RAQb7DU8I4ANqjNYkc7Rp4X11VllfB0mmmW5w7U6TpyuN15w3Fss6cpB10Ivab8zKujibmODbvMaNbmgloInLpf6yg3tDD4ZzWtZUew6gOILeUSB0SxOAfTAeO8IAzNPKbkban123y+E4xIH9CsXWHydAJnSEsbxXGEGnRpZc1pedBGsNm/mI8kF5uOLb5ovpJmL3Me4N0XqvBbPMe4WU4b8WSKohxk90EaREGFptGDoPcdEFJmq3WBEU2f9R9licHSLnwNSYC3YEWQdJXCkVxAklxJBBKa5dTXFA0lMJTnFREoJWuWD7U0v6r/FbZpWO7Ww2qZ0d+1kGPxViCqeIaJRDGhD6jwRcaIKtUEDXT87qGu0kd3X83Uj6kghT8IcAYPvx97IBjcJiHWnTlePJGeF8FaT/VqOjSAYHn0RBzBqy3kEwY54Nx6INRw7huFYB/SDiHAy4uMiCIkmQPl0RXClgMU2BoAgQ0CIMgaa636LGDjVQCzR9v3XKXHsSTla1tO3zfMSY5EQg9IqYju2F4jYAb8uiipsZFu846nYDkJ8PssdgKlR7u+4k8yT4fx6LW4QiPRAyph2zMaclWxVQAX0ifLmr9cjQa7IPjbloABIidIibmB81wLD+5vOwE+zFLNVLv0svPMmQAB0WulC+AYP4dIT8zu860RNw2OmnqiSDspSmpSg6kuSkgrphXZTSUDXKF5T3FQvKDuZY/ty28jkFq2guIa0EkmABugfb7BOYGh0SBBi+skfY+iDzfFYuBebKiMWCNYRHFYeVncdRymfogstqCNdVLhqkOvp15e/JCxW3GwiPpcbq1TxAN5EiJGhjoR7KDT4V20+ivnB5hZZrDY4BxaJsCbz+b3RfC8cjWCBy/nw0QWBw1xMae4RTC8Oa0CT9tk3h3EG1I5kW/Kbj8WPla4g6zsNtdrx6oDeHp09Gxt59PfNXmYlo58/D3f0WKp8UktaJEZXE9Bf7AnyTBxotzRcQ4DqbkTzENJ8/UNHiMZUflIJDZmQ2XOaCdItF23E78pV/gLfj4i92sh5/tzQWxHi2d9D0WEw+KqvIZTF7tNw6ASJbyygWjQSZ3C9Y4DhmsDWjQAmSZu6Cb218BpsgNEpSkUiECXElxApXVxJBWTCVNQw73mGtJ+3mVf/8AxbWCarr7Nb9BKALBJgAknYXKs1OFuaG5/nfZlNsZnHqdGtG5Oi0GHbSpiWgC13HbzQvDcQYcRVqghwDGtaeWpdrz7qCzhqVLDNzOjORciSfAbkfdYX/UB5zVJg5suhtYW18kZ4nxU/Ea6SIcNNRfabTHNZTtxiGmHNjKSTa9j3Tm5PD2ukbEoMWDzVLGUQ4aK5mUbmygzOKwZEkadFWaCOnuy1FWh0VGvgwbgXQBmyTPvX+VZY+1tTcEm9twNNvx4zswZFjeUyvhgbSbe7fVBPhce4bw248RtN/cbqxX4qDGk2mNL9dCYPvem2g615A92+qNcP4WCATOl/4CAVQr1Ccob4DpsLbe9SiWC4VXrHLBgwSYIsb5psDv6HxWi4ZwpuwAPhrC0uEw4DoDdtB78LIKnZPs4KP9UnMSMuggQRpc8p8Sp+2uExdWh/4hLXNcMxa4tMRoI1R+mAGgIpgKQFEvm5cZHIaBBm/9MOL1MRRNHEOPx6ZyuzfN0J8QtrVwrm6hYfjVEYfEU8YwRcMqRu0nU+BW/wAPxDM0OJBsgolKEZp0aVUS2xVPFcOe2+o6IKUJLqSAhi+JQfhUWeJAt5H8oVica0O7xJc1wJEzAItJ0I8EG43x9uHiiGOe8j5Gulxjdzv7ev7rI1KeJxDhXquzOacww7RFMNBsCdXuHogNdqO0b3y1nywb38JA05LOdmeNPoVi15inU+aZOV2zgeXMInXbSPek5XRciGtcTOSeaC4yk0E26EG5udRz0QGuP4lwJAOm/wCxXO10VcPQxAJdmb8N5a2GNgC7hADXZ5GpnyQ1jw+kGEEOaYaSbEGTkM8tvRG+BVnV8JWwYp5nsY8McXAMiq+nlDxEyKokOAsCZjcPPWnY6j6p4MKOsCDBEEGCORFiEmuQWJkKJ9KU5hUoagHlkJjgESfQEKq7DlBzCUbopSqAKrhacaqQ0ZKDYcBwwcJ215IwKYaZCC9n6bg3dHqdLmgcHWRrg16VRsjSQNx/H8oA9yKcHqNbUBdHebln6x75IKXaGjnoVB/xK72dx5NFk/2j7K5xpkMqAcjCAdnXxSpxyQaLhnFPh1SJMTHqtIzi0GCsBinRV0/SD9UaxOIs13MBBrCylV6FJZTD40jcpIM0zCsZLWtl5u575L3Exdx1J+0hQPxYb82jZMkgd7Xnc6eRhT1sWB82oAMgEnumbSANLxeNTyVR7QQMsCQHWBsQJOaRzEjTWUAt/FSc5zOyu+ds2vYls/pMGYB2XDUFQxlzDUHpvBnnPomVKmQktAaRFpIHWSenLVRua1pDgSWCCDr8Nx0Bn9M6c9NUEjKmlrXgGwAH11U2Ex3w67axzNDXTUDHOEsPzZspu0WJbvCp1KRzTkMm+pAduHC2kLjXuF5tbeSbjUctUFXtDw40qjXENis34oyEOZLic+QgmW5pIGzXNQ0NWqr121sK2i4RVotL6R+UEB0vYAQLuaXGZuabRzWcaJFkEYU1Irgp9FzRBcaE11NPwgzK0KBQU2NRLBYcEhJmGV7DtACA7wei0CPurlSoheEqwFN8eUEjrkK+4Q0OH6SHeipYCnmMwikd2EDu0tX+m51vkmRvbVAeybpw7D0P3RHtPiZwWbk0tg6jYeSDdkJFBnVsILmNtWjYtlFT8jLTZCeIuio0bZSCitFg+GNUDHDyXFC+UkAXGZpgd7SIcTIANpOvO+vkoqtCQXBrhNzGYt6ukm+48uiu16bL5hr0m5zfqJ6m48utPGMu3KBN2i4i4tNwAQY23CAUaZMgsJ5ki06RaLXGmxVEghpaYynXl4Cb2R1zHRlAluu4nWQM0COp9ENxuGZDTodOgM2BJtzQVGOghjnd112HeBrJ6b8yZCdiKfMSbbi48Itf19EnkEZTzlrgc2WBYtJjvAmZ3UVKoW9x8HWHf3COURrMjY3hBC2qSMjjZsxMm2ojp+yioG8bn06hXK+Hv57GSY0j01uNFWYYcM0gc4MiNhzO/mgtto7JlfC9Fb4XVk5H76HY/wAopXwVkALBsylHqFMOCF1aBB5InwqpsUDzQXCyAjZws7KD/ZGboKVBxKuU6cp3+1jQIhQoILGBow1WMqVJqmyoM72vovGBc6ZaXOA6G9uu6Z2co5MPTG4ajHEsC52DxDTdrczwCYAMTPkbwqGEADWiRoLeXJBDjpzwQflN+SI0nRTCHcQeTUnNEN+5RSl8g5QEEGWd0lIWpIK9Yg6/NpcF0CRysDJHPXZQvpD5ZGom155fMQDIMBXHd0wINpg5bwdNO6JJvtrcFU6ju6W6xMGJcDtJO140+6AJUa7v7OvrBExAsdTrppsqL4u1plwvAJIi8hpN7D8oliA75iTDZ6kjvDwHhzQ/EYl2a0CRN7EcpF+XP+QrvpNEGb5flbFnDQEcrH1nZV2ODxlqC0WuAJkXBAJmTr+FYxQA1cTeYkkWFtgA49dvBR0w0aiREdBEz3pAImJiZQRVmmmQCJb+lwBg7jWcpjbqpH02wHCJ3Bg+dx3myFGHtk6EOixNokGeQv6ApfEIOYEvZBGeACL3kDbUA7yJhBBmy7HmBplOwHRHeF8WDu7UieenqdB9kPY0ObrdkWIAJHLnrseVlYq0WTNhfkLehuCgNVcGHbKGjhS10rnA8dmcKTiDHymNP+J8NJ52R34AQWcCbKaq1VqDS09FYdU2QQtp3VsMCgYLqxKCamFK0qsHJ4cgmxoacNX6tggiQQRAN+Vz7Cz7xlObYexCLcQrBmGMun472hjQSDma6/8A6crSSN0EOJZ8jpaSLdY1QVsXXcazuWUD8o+090RFxosvhzL3Pk3cAI0gW9FpRWtEf5QQucbnRcT3vm1/RJBSoV5DsoPdINwBDvmNwNbiQbg3iExhaReBaxiDJkfqNrd6OYOk2jZLiLgkC2kiJhoA0F4MAbbFSVLtg/pvlsdbyQ0naCY8ZsAgqfCAAAIIJiZBvlOTe20kmL89BfFcPEu1nk0mLQAIGUkHm4xN5lF4Ja4gmQDOU737sxLm6m41IPMKliWQ6IImMvOTEm2gFjcbFBn61KAGuJJmO8TczoPS50UeKkFsgTGkAf8Aut/GqIVnvBJ7sxYz+nNoN2wT9FXxNLvAAk54LiHQ3SPmAt3ibaWN0FCkTF9NL5RIN9bXMi+seEJMxWgc2GmSW7F2kxoREWi95lWWVGsfIAIki9O5nqbhx3i1ymfEcd7iAbiSQbX/ALR3fTzQPdTDRnbdpgkb0yb5SSNAJEjTzVptURcmdDPWJHSyoNaQcwGbaJmdLHaTrP8AxXGNiCGuyd2WuMFs5oPhMkHaOSApgKGeo6nTbmLWlxc4huUDd7gJ/wALVcIxRtTeQSQHU3gy2owgQQ79RXnmErvpVXF4e+lWaGVMhIe2CCHC94Oo6rR1MSwimKDHjLJLnDKS45ZIaLMFpsAJmANw2oYmQoOEY34jQHEZ4k/8hzjY9FaqMhAmNXXKNr10lB3OmYusQx0CTBgczsmlWMLDP/Je6KdNtR2SJLg0ZXPkmBBIAnUlAP7T49jq7KLGFv8At2S8CMgqVGNgNG8NmT/y8UIxdRvxM4NmUyfXXzUPDMU/EtdXqEZqryYAjuN7jAP+MD6p/EX/APjZZuXZRzuUEXCqt2tLstiTyvcR6/Raak4lvT3ss3gKcEmJA0MQf8XR7DYiACQPX7ILrabRcHxlJQGsCPzFkkAzDtB+GTvTLz1c1zGtJ5wLRonNblcI/wCO5/UQDrzSSQU8fUIrhoNpcI5iTrz01TMU4w0ySSADJJ1cRv4C/RJJBAMGzN8vLn/bUN+YsLITSfmpgmP/AOhbYAWDW2skkgqfELg8EzDJvcyagm6WLbBpNvDhcSeTXeVySkkghZeWnTJmjqcgJ9CfVT4ZsXvJadyf0x9kkkCwrBnIi0j6tzff0R7AsHwc36o13tP7LiSCWlVc2SDBaRBGo+X9ytpU0SSQUSnMSSQQ4xxDSRyKFf6iYl9LCsoMcW0yxzi3mQQRJNzckxKSSCp2SM4egNsoHlc/dV+IGHUhtNQ+eVJJBe4f8s7kHdF8J8p8JXUkEeBecmu64kkg/9k=" alt="Opeyemi Matthews">
+    <div class="hero-portrait-tint"></div>
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-eyebrow">Executive Producer · Toronto, Canada</div>
+
+  <h1 class="hero-title">
+    Opeyemi<br>
+    <em>Matthews</em>
+  </h1>
+
+  <p class="hero-subtitle">
+    Executive Producer and Brand Strategist. Fifteen years producing campaigns that move culture, from advocacy films with ONE.org to platforms for Globacom, Unilever and Stanbic IBTC.
+  </p>
+
+  <div class="hero-meta">
+    <div class="hero-stat">
+      <span class="hero-stat-num">15+</span>
+      <span class="hero-stat-label">Years producing</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">6</span>
+      <span class="hero-stat-label">Celebrity collaborations</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">MA</span>
+      <span class="hero-stat-label">Filmmaking, Bournemouth</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- ONE Campaign Feature -->
+<section id="one-campaign">
+  <div class="section-eyebrow">Featured project</div>
+  <h2 class="section-title">Make Naija <em>Stronger</em></h2>
+
+  <div class="one-inner">
+    <div class="one-left reveal">
+      <div class="one-badge">ONE Campaign · 2016</div>
+
+      <p class="one-desc">
+        A national public health advocacy campaign produced for the ONE Campaign in partnership with Nigeria Health Watch and five civil society organisations. The brief: mobilise citizens, pressure government to fund the National Health Act, and do it through culture.
+      </p>
+
+      <p class="one-desc">
+        Led end-to-end production of the flagship PSA video, from concept and casting through shoot, post-production and distribution, featuring six of Nigeria's biggest artists at a single press launch.
+      </p>
+
+      <div class="one-celebrities">
+        <div class="one-celebrities-label">Talent featured</div>
+        <div class="celeb-list">
+          <span class="celeb-tag">Waje</span>
+          <span class="celeb-tag">D'Banj</span>
+          <span class="celeb-tag">Yemi Alade</span>
+          <span class="celeb-tag">Banky W</span>
+          <span class="celeb-tag">MI Abaga</span>
+          <span class="celeb-tag">Omawunmi</span>
+          <span class="celeb-tag">Desmond Elliot</span>
+          <span class="celeb-tag">Kate Henshaw</span>
+          <span class="celeb-tag">Basketmouth</span>
+          <span class="celeb-tag">Toolz</span>
+        </div>
+      </div>
+
+      <div class="one-celebrities-label" style="margin-bottom:12px;">Press coverage</div>
+      <div class="press-links">
+        <a class="press-link" href="https://www.one.org/africa/press/make-naija-stronger-health-campaign-launched/" target="_blank" rel="noopener">
+          ONE.org, Campaign Launch Report
+        </a>
+        <a class="press-link" href="https://www.one.org/africa/press/star-studded-celebrity-line-up-calls-for-government-to-urgently-boost-health-and-make-naija-stronger/" target="_blank" rel="noopener">
+          ONE.org, Star-Studded Celebrity Line-Up
+        </a>
+        <a class="press-link" href="https://www.one.org/what-we-do/impact/make-naija-stronger/" target="_blank" rel="noopener">
+          ONE.org, Campaign Impact & Overview
+        </a>
+      </div>
+    </div>
+
+    <div class="one-right reveal reveal-delay-2">
+      <div class="one-video-wrapper yt-thumb" data-vid="0LuY152oq20" data-url="https://www.youtube.com/watch?v=0LuY152oq20" style="cursor:pointer;position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;">
+        <img src="https://img.youtube.com/vi/0LuY152oq20/maxresdefault.jpg" alt="ONE Campaign Make Naija Stronger" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease,filter 0.4s ease;filter:brightness(0.75);">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+          <div class="yt-play-btn">
+            <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#ff0000"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg>
+          </div>
+        </div>
+      </div>
+      <div class="video-caption">PSA Film, ONE Campaign × Nigeria Health Watch, 2016 · Click to watch on YouTube</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- Work Grid -->
+<section id="work">
+  <div class="section-eyebrow">Selected work</div>
+  <h2 class="section-title">Productions &amp; <em>Campaigns</em></h2>
+
+  <div class="work-grid">
+
+    <!-- GLO Football - Large -->
+    <div class="work-card large reveal"
+         data-vid="M1_bUKRrsCo"
+         data-brand="Globacom"
+         data-title="GLO Football Campaign"
+         data-role="Executive Producer"
+         data-desc="Major football-themed advertising and content campaign for Globacom, integrating live event coverage, promotional series and brand storytelling across Nigeria's largest telecoms platform.">
+      <div class="work-card-inner">
+        <div class="work-card-thumb">
+          <img src="https://img.youtube.com/vi/M1_bUKRrsCo/maxresdefault.jpg" alt="GLO Football Campaign" loading="lazy">
+          <div class="work-card-overlay"></div>
+          <div class="work-card-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="work-card-info">
+        <div class="work-card-brand">Globacom · 2016-2020</div>
+        <div class="work-card-title">GLO Football Campaign</div>
+        <div class="work-card-role">Executive Producer</div>
+        <div class="work-card-tags">
+          <span class="tag">Sports</span>
+          <span class="tag">Live Events</span>
+          <span class="tag">Brand Film</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conoil - Medium -->
+    <div class="work-card medium reveal reveal-delay-1"
+         data-vid="iDm_chzGAj4"
+         data-brand="Conoil"
+         data-title="Conoil Brand Campaign"
+         data-role="Executive Producer"
+         data-desc="Television and digital brand campaign for Conoil, produced end-to-end across concept, scripting, filming and post-production. Delivered on tight timelines with measurable audience reach.">
+      <div class="work-card-inner">
+        <div class="work-card-thumb">
+          <img src="https://img.youtube.com/vi/iDm_chzGAj4/maxresdefault.jpg" alt="Conoil Brand Campaign" loading="lazy">
+          <div class="work-card-overlay"></div>
+          <div class="work-card-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="work-card-info">
+        <div class="work-card-brand">Conoil</div>
+        <div class="work-card-title">Brand Campaign</div>
+        <div class="work-card-role">Executive Producer</div>
+        <div class="work-card-tags">
+          <span class="tag">TVC</span>
+          <span class="tag">Energy Sector</span>
+          <span class="tag">Brand Film</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stanbic IBTC - Wide -->
+    <div class="work-card wide reveal reveal-delay-1"
+         data-vid="LwQbDJAIP2g"
+         data-brand="Stanbic IBTC"
+         data-title="Stanbic IBTC Campaign"
+         data-role="Executive Producer"
+         data-desc="Financial services brand campaign for Stanbic IBTC, one of Nigeria's leading banks. Full production leadership across creative development, filming and delivery.">
+      <div class="work-card-inner">
+        <div class="work-card-thumb">
+          <img src="https://img.youtube.com/vi/LwQbDJAIP2g/maxresdefault.jpg" alt="Stanbic IBTC Campaign" loading="lazy">
+          <div class="work-card-overlay"></div>
+          <div class="work-card-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="work-card-info">
+        <div class="work-card-brand">Stanbic IBTC · Financial Services</div>
+        <div class="work-card-title">Stanbic IBTC Campaign</div>
+        <div class="work-card-role">Executive Producer</div>
+        <div class="work-card-tags">
+          <span class="tag">Financial Services</span>
+          <span class="tag">TVC</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLO Brand Film 1 - Narrow -->
+    <div class="work-card narrow reveal reveal-delay-2"
+         data-vid="k_BOBSaasiU"
+         data-brand="GLO"
+         data-title="GLO Brand Film"
+         data-role="Executive Producer"
+         data-desc="Brand film for Globacom, produced to reinforce GLO's cultural positioning across Nigeria's telecoms market. Directed production from script through final delivery.">
+      <div class="work-card-inner">
+        <div class="work-card-thumb">
+          <img src="https://img.youtube.com/vi/k_BOBSaasiU/maxresdefault.jpg" alt="GLO Brand Film" loading="lazy">
+          <div class="work-card-overlay"></div>
+          <div class="work-card-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="work-card-info">
+        <div class="work-card-brand">Globacom · Brand Film</div>
+        <div class="work-card-title">GLO Brand Film I</div>
+        <div class="work-card-role">Executive Producer</div>
+        <div class="work-card-tags">
+          <span class="tag">Telecoms</span>
+          <span class="tag">Brand Film</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLO Brand Film 2 - Full -->
+    <div class="work-card full reveal"
+         data-vid="m1AEAMW_3aw"
+         data-brand="GLO"
+         data-title="GLO Brand Film II"
+         data-role="Executive Producer"
+         data-desc="A second major brand content piece for Globacom, extending the brand narrative established across the multi-year partnership. High production value, national distribution.">
+      <div class="work-card-inner" style="aspect-ratio: 21/6;">
+        <div class="work-card-thumb">
+          <img src="https://img.youtube.com/vi/m1AEAMW_3aw/maxresdefault.jpg" alt="GLO Brand Film II" loading="lazy" style="object-position: center 30%;">
+          <div class="work-card-overlay"></div>
+          <div class="work-card-play">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="work-card-info" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div class="work-card-brand">Globacom · Brand Film II</div>
+          <div class="work-card-title">GLO Brand Film II</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span class="work-card-role" style="margin-bottom:0;">Executive Producer</span>
+          <div class="work-card-tags">
+            <span class="tag">Telecoms</span>
+            <span class="tag">National Campaign</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- Editorial interruption -->
+<section style="padding:100px 60px; background:var(--off-black); position:relative; overflow:hidden;">
+  <div style="position:absolute;top:-60px;right:-30px;font-family:var(--font-display);font-size:320px;font-weight:600;color:rgba(201,168,76,0.025);line-height:1;pointer-events:none;user-select:none;">"</div>
+  <p class="reveal" style="font-family:var(--font-display);font-size:clamp(26px,3.5vw,42px);line-height:1.45;color:var(--gold-light);max-width:860px;font-weight:300;font-style:italic;">
+    "Production is not execution. It is orchestration under constraint. The brief is never the job. The job is what survives contact with reality."
+  </p>
+  <div class="reveal reveal-delay-1" style="margin-top:28px;font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);">Opeyemi Matthews - EP & Brand Strategist</div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- Capabilities -->
+<section id="capabilities">
+  <div class="section-eyebrow">What I bring</div>
+  <h2 class="section-title">Core <em>Capabilities</em></h2>
+
+  <div class="cap-grid">
+    <div class="cap-item reveal">
+      <div class="cap-num">01</div>
+      <div class="cap-title">Production Leadership</div>
+      <div class="cap-body">End-to-end oversight of complex, multi-format productions, from brief and budget through shooting, post-production and distribution. Experienced managing directors, crew, talent and agencies simultaneously.</div>
+    </div>
+    <div class="cap-item reveal reveal-delay-1">
+      <div class="cap-num">02</div>
+      <div class="cap-title">Brand Strategy & Partnerships</div>
+      <div class="cap-body">Built and led brand partnerships with Unilever, Guinness, Globacom and Stanbic IBTC. Skilled in translating business objectives into creative platforms with measurable ROI, including a 25% revenue uplift for one client over two years.</div>
+    </div>
+    <div class="cap-item reveal reveal-delay-2">
+      <div class="cap-num">03</div>
+      <div class="cap-title">Stakeholder Management</div>
+      <div class="cap-body">Track record of managing C-suite, government bodies and international partners in high-stakes environments , from civil society campaigns to energy infrastructure deals. Equally comfortable in a boardroom and on set.</div>
+    </div>
+    <div class="cap-item reveal reveal-delay-3">
+      <div class="cap-num">04</div>
+      <div class="cap-title">Live Events & Performing Arts</div>
+      <div class="cap-body">Produced live event series, launch events and festival programming across Nigeria, with on-site production, AV coordination and multi-stakeholder logistics. The discipline and creative instincts transfer directly to theater programming.</div>
+    </div>
+    <div class="cap-item reveal reveal-delay-4">
+      <div class="cap-num">05</div>
+      <div class="cap-title">Cultural Storytelling</div>
+      <div class="cap-body">Deep fluency in crafting narratives that travel across cultures , from Nollywood talent to pan-African advocacy. Ready to apply that to any institution with a mandate for cultural impact.</div>
+    </div>
+    <div class="cap-item reveal">
+      <div class="cap-num">06</div>
+      <div class="cap-title">Budget & Operations</div>
+      <div class="cap-body">Consistent delivery on time and on budget across multi-year production calendars. Proficient in Salesforce CRM, production management tools, and the full operational infrastructure of a large-scale cultural organisation.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"></div>
+
+<!-- About -->
+<section id="about">
+  <div class="section-eyebrow">Background</div>
+  <h2 class="section-title">The <em>Producer</em></h2>
+
+  <div class="about-inner">
+    <div class="about-sidebar reveal">
+      <div class="about-sidebar-label">Details</div>
+      <div class="about-detail">
+        <div class="about-detail-key">Education</div>
+        <div class="about-detail-val">
+          MA Filmmaking<br>
+          <span style="color:var(--muted);font-size:12px;">Bournemouth University, UK · 2015</span><br><br>
+          BA Business Administration<br>
+          <span style="color:var(--muted);font-size:12px;">Specialisation: Media, Communications &amp; Culture<br>Keele University, UK · 2008</span>
+        </div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-key">Based</div>
+        <div class="about-detail-val">Toronto, Canada<br><span style="color:var(--muted);font-size:12px;">Open to relocation</span></div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-key">Languages</div>
+        <div class="about-detail-val">English (native)</div>
+      </div>
+      <div class="about-detail">
+        <div class="about-detail-key">Career span</div>
+        <div class="about-detail-val">2012 to Present<br><span style="color:var(--muted);font-size:12px;">Nigeria · UK · North America</span></div>
+      </div>
+      <div class="about-detail" style="border-bottom:none;">
+        <div class="about-detail-key">Key clients</div>
+        <div class="about-detail-val" style="font-size:13px;line-height:1.8;">Unilever · Guinness · Globacom · Stanbic IBTC · Conoil · ONE.org · LG · Qal Energies</div>
+      </div>
+    </div>
+
+    <div class="about-main reveal reveal-delay-2">
+      <p class="about-statement">
+        Fifteen years building productions that <em>mean something</em>, commercially, culturally, and sometimes both at once.
+      </p>
+      <div class="about-body">
+        <p>
+          I started in brand strategy before I ever picked up a producer credit, which means I've always understood why a production exists before thinking about how to make it. That discipline shaped the work: whether it was a Unilever cooking series shot for TV, a Globacom football campaign with a live event attached, or a civil society film with ten celebrities and a government petition to follow, every project had a business or social objective behind it , and delivering on that objective was always the job.
+        </p>
+        <p>
+          The ONE Campaign work was a turning point. Producing a national health advocacy film in Nigeria , coordinating ten artists, multiple organisations and a media launch simultaneously, taught me that large-scale cultural production is as much about trust and relationships as it is about logistics and craft. That stayed with me.
+        </p>
+        <p>
+          More recently, leading strategy and client relations on a 20 million scf/day natural gas infrastructure project at Qal Energies has reinforced the operational and stakeholder management skills that make complex multi-year programmes actually deliver. I am bringing all of that to every project I lead.
+        </p>
+        <p>
+          I am ready to relocate, ready to commit to an institution's vision, and genuinely excited by the scale of what world-class performing arts programming can become.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2 class="contact-title">
+    Let's make<br>
+    <em>something</em>
+  </h2>
+  <p class="contact-body">
+    Open to conversation, supporting materials, or a full presentation on request. Selected work shown here, more available on request.
+  </p>
+  <a href="mailto:sonsofmatthew@gmail.com" class="contact-cta">
+    Get in touch
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </a>
+
+  <div class="footer-rule"></div>
+  <div class="footer-bottom">
+    <div class="footer-name">Opeyemi Matthews - EP & Brand Strategist</div>
+    <div class="footer-copy">Opeyemi Matthews · Executive Producer Portfolio · 2026</div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal">
+    <div class="modal-video" style="position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;">
+      <img id="modal-thumb" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.65);">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+        <div id="modal-play-btn" style="cursor:pointer;">
+          <svg viewBox="0 0 68 48" width="80" height="56"><path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#ff0000"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg>
+        </div>
+        <div id="modal-yt-label" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,240,232,0.5);">Watch on YouTube</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info">
+        <div class="modal-brand" id="modal-brand"></div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+      </div>
+      <button class="modal-close" id="modal-close" aria-label="Close video">✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor removed for cleaner authority feel
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Work card modal
+const modal = document.getElementById('modal');
+const modalBrand = document.getElementById('modal-brand');
+const modalTitle = document.getElementById('modal-title');
+const modalDesc = document.getElementById('modal-desc');
+const modalClose = document.getElementById('modal-close');
+
+let currentVid = '';
+
+document.querySelectorAll('.work-card[data-vid]').forEach(card => {
+  card.addEventListener('click', () => {
+    currentVid = card.dataset.vid;
+    modalBrand.textContent = card.dataset.brand + ', ' + card.dataset.role;
+    modalTitle.textContent = card.dataset.title;
+    modalDesc.textContent = card.dataset.desc;
+    document.getElementById('modal-thumb').src = `https://img.youtube.com/vi/${currentVid}/maxresdefault.jpg`;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+document.getElementById('modal-play-btn').addEventListener('click', () => {
+  if (currentVid) window.open(`https://www.youtube.com/watch?v=${currentVid}`, '_blank');
+});
+document.getElementById('modal-yt-label').addEventListener('click', () => {
+  if (currentVid) window.open(`https://www.youtube.com/watch?v=${currentVid}`, '_blank');
+});
+
+// ONE campaign thumbnail click
+document.querySelectorAll('.yt-thumb').forEach(el => {
+  el.addEventListener('click', () => {
+    window.open(el.dataset.url, '_blank');
+  });
+});
+
+function closeModal() {
+  modal.classList.remove('open');
+  currentVid = '';
+  document.getElementById('modal-thumb').src = '';
+  document.body.style.overflow = '';
+}
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
